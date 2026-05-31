@@ -60,8 +60,6 @@ public class AdminBookingListActivity extends AppCompatActivity {
         });
         recycler.setAdapter(adapter);
 
-        loadBookings();
-
         spFilterStatus.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(android.widget.AdapterView<?> p, android.view.View v, int pos, long id) {
