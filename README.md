@@ -40,6 +40,17 @@ UniEquip Mobile solves this by:
 
 ---
 
+## 🔐 Test Credentials
+
+Use these accounts to try the app without registering:
+
+| Role | Email | Password |
+|---|---|---|
+| Student | nish123@gmail.com | 123456 |
+| Admin | danishirfan@gmail.com | 123456 |
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Language:** Java / Kotlin  
