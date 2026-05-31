@@ -57,10 +57,8 @@ public class ClubListActivity extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
 
         btnBack.setOnClickListener(v -> finish());
-        loadClubs();
     }
 
-    // ✅ ADD ON RESUME TO REFRESH LIST AUTOMATICALLY
     @Override
     protected void onResume() {
         super.onResume();
@@ -78,7 +76,7 @@ public class ClubListActivity extends AppCompatActivity {
 
     private void deleteClub(String clubId, int position) {
         db.collection("clubs").document(clubId)
-                .delete()
+                .update("status", "inactive")
                 .addOnSuccessListener(v -> {
                     Toast.makeText(this, "Club deleted", Toast.LENGTH_SHORT).show();
                     if (position >= 0 && position < clubs.size()) {

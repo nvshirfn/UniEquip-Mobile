@@ -73,6 +73,12 @@ public class AdminBookingListActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadBookings();
+    }
+
     private void loadBookings() {
         db.collection("bookings")
                 .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.DESCENDING)
