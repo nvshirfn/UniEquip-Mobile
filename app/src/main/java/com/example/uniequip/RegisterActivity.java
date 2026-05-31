@@ -109,8 +109,11 @@ public class RegisterActivity extends AppCompatActivity {
                                     finish();
                                 })
                                 .addOnFailureListener(e -> {
+                                    // Firestore write failed — delete the Auth user so the email is freed up
+                                    user.delete();
+                                    mAuth.signOut();
                                     btnRegister.setEnabled(true);
-                                    Toast.makeText(this, "Firestore error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                    Toast.makeText(this, "Registration failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                                 });
                     });
         });

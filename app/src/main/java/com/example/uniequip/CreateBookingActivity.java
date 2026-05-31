@@ -93,6 +93,11 @@ public class CreateBookingActivity extends AppCompatActivity {
             return;
         }
 
+        if (endTs.compareTo(startTs) < 0) {
+            Toast.makeText(this, "End date cannot be before start date", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         Intent i = new Intent(CreateBookingActivity.this, SelectEquipmentActivity.class);
         i.putExtra("event_name", eventName);
         i.putExtra("club_name", clubName);

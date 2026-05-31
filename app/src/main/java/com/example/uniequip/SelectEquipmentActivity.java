@@ -42,8 +42,8 @@ public class SelectEquipmentActivity extends AppCompatActivity {
         // 1. Get Data
         eventName = getIntent().getStringExtra("event_name");
         clubName = getIntent().getStringExtra("club_name");
-        startDateMillis = getIntent().getLongExtra("start_date", 0);
-        endDateMillis = getIntent().getLongExtra("end_date", 0);
+        startDateMillis = getIntent().getLongExtra("start_date_ms", 0);
+        endDateMillis = getIntent().getLongExtra("end_date_ms", 0);
 
         // Validation
         if (startDateMillis == 0 || endDateMillis == 0) {

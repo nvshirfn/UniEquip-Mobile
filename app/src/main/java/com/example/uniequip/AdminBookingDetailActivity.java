@@ -68,6 +68,8 @@ public class AdminBookingDetailActivity extends AppCompatActivity {
         loadBookingInfo();
         loadBookingItems();
 
+        btnAdminApprove.setEnabled(false); // Disabled until items finish loading
+
         // Button Logic
         btnAdminApprove.setOnClickListener(v -> approveBookingWithStockCheck());
         btnAdminReject.setOnClickListener(v -> updateStatus("rejected"));
@@ -116,6 +118,7 @@ public class AdminBookingDetailActivity extends AppCompatActivity {
                         ));
                     }
                     itemAdapter.notifyDataSetChanged();
+                    btnAdminApprove.setEnabled(true);
                 })
                 .addOnFailureListener(e ->
                         Toast.makeText(this, "Load Items Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show()
@@ -161,6 +164,11 @@ public class AdminBookingDetailActivity extends AppCompatActivity {
                     @Override
                     public void onSuccess(HashMap<String, Integer> reservedMap) {
                         db.collection("equipment").get()
+                                .addOnFailureListener(e -> {
+                                    btnAdminApprove.setEnabled(true);
+                                    btnAdminApprove.setText("Approve Request");
+                                    Toast.makeText(AdminBookingDetailActivity.this, "Stock check failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                })
                                 .addOnSuccessListener(eqSnap -> {
                                     Map<String, Integer> totalMap = new HashMap<>();
                                     for (var doc : eqSnap.getDocuments()) {
